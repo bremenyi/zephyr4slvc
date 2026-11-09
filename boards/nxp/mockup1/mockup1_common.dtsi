@@ -162,56 +162,7 @@
 			zephyr,code = <INPUT_KEY_1>;
 		};
 	};
-
-	can_phy0: can-phy0 {
-		compatible = "nxp,tja1443", "can-transceiver-gpio";
-		enable-gpios = <&gpioc_h 8 GPIO_ACTIVE_HIGH>;
-		standby-gpios = <&gpioc_h 5 GPIO_ACTIVE_LOW>;
-		max-bitrate = <5000000>;
-		#phy-cells = <0>;
-	};
-
-	can_phy1: can-phy1 {
-		compatible = "nxp,tja1443", "can-transceiver-gpio";
-		enable-gpios = <&gpiod_l 2 GPIO_ACTIVE_HIGH>;
-		standby-gpios = <&gpiod_h 7 GPIO_ACTIVE_LOW>;
-		max-bitrate = <5000000>;
-		#phy-cells = <0>;
-	};
-
-	can_phy2: can-phy2 {
-		compatible = "nxp,tja1463", "can-transceiver-gpio";
-		enable-gpios = <&gpiod_l 4 GPIO_ACTIVE_HIGH>;
-		standby-gpios = <&gpiod_h 6 GPIO_ACTIVE_LOW>;
-		max-bitrate = <8000000>;
-		#phy-cells = <0>;
-	};
-
-	can_phy3: can-phy3 {
-		compatible = "nxp,tja1463", "can-transceiver-gpio";
-		enable-gpios = <&gpiob_l 0 GPIO_ACTIVE_HIGH>;
-		standby-gpios = <&gpiob_l 1 GPIO_ACTIVE_LOW>;
-		max-bitrate = <8000000>;
-		#phy-cells = <0>;
-	};
-
-	can_phy4: can-phy4 {
-		compatible = "nxp,tja1153", "can-transceiver-gpio";
-		enable-gpios = <&gpioc_h 10 GPIO_ACTIVE_HIGH>;
-		standby-gpios = <&gpioc_h 9 GPIO_ACTIVE_LOW>;
-		max-bitrate = <2000000>;
-		#phy-cells = <0>;
-	};
-
-	can_phy5: can-phy5 {
-		compatible = "nxp,tja1153", "can-transceiver-gpio";
-		enable-gpios = <&gpioe_h 1 GPIO_ACTIVE_HIGH>;
-		standby-gpios = <&gpiod_h 14 GPIO_ACTIVE_LOW>;
-		max-bitrate = <2000000>;
-		#phy-cells = <0>;
-	};
 };
-
 
 &pmc {
 	lm-reg;
@@ -268,13 +219,6 @@
 	dma-names = "tx", "rx";
 };
 
-&lpuart1 {
-	pinctrl-0 = <&lpuart1_default>;
-	pinctrl-names = "default";
-	dmas = <&edma0 2 39>, <&edma0 3 40>;
-	dma-names = "tx", "rx";
-};
-
 &lpuart2 {
 	pinctrl-0 = <&lpuart2_default>;
 	pinctrl-names = "default";
@@ -284,43 +228,6 @@
 	status = "okay";
 };
 
-&lpuart9 {
-	pinctrl-0 = <&lpuart9_default>;
-	pinctrl-names = "default";
-	/*
-	 * LPUART 1 and 9 share the same DMA source for TX
-	 * and RX, using UART async API for both instances
-	 * should be careful.
-	 */
-	dmas = <&edma0 4 39>, <&edma0 5 40>;
-	dma-names = "tx", "rx";
-};
-
-&lpuart10 {
-	pinctrl-0 = <&lpuart10_default>;
-	pinctrl-names = "default";
-	/*
-	 * LPUART 2 and 10 share the same DMA source for TX
-	 * and RX, using UART async API for both instances
-	 * should be careful.
-	 */
-	dmas = <&edma0 18 38>, <&edma0 19 39>;
-	dma-names = "tx", "rx";
-};
-
-&lpuart13 {
-	pinctrl-0 = <&lpuart13_default>;
-	pinctrl-names = "default";
-	dmas = <&edma0 20 44>, <&edma0 21 45>;
-	dma-names = "tx", "rx";
-};
-
-&lpuart14 {
-	pinctrl-0 = <&lpuart14_default>;
-	pinctrl-names = "default";
-	dmas = <&edma0 22 46>, <&edma0 23 47>;
-	dma-names = "tx", "rx";
-};
 
 
 &lpi2c0 {
@@ -351,39 +258,6 @@
 	clock-frequency = <I2C_BITRATE_STANDARD>;
 };
 
-&lpspi1 {
-	pinctrl-0 = <&lpspi1_default>;
-	pinctrl-names = "default";
-	data-pin-config = "sdo-in,sdi-out";
-};
-
-&lpspi2 {
-	pinctrl-0 = <&lpspi2_default>;
-	pinctrl-names = "default";
-	data-pin-config = "sdo-in,sdi-out";
-};
-
-&lpspi3 {
-	pinctrl-0 = <&lpspi3_default>;
-	pinctrl-names = "default";
-	data-pin-config = "sdo-in,sdi-out";
-	status = "okay";
-
-	fs26_wdt: watchdog@0 {
-		compatible = "nxp,fs26-wdog";
-		reg = <0>;
-		spi-max-frequency = <DT_FREQ_M(5)>;
-		type = "challenger";
-		int-gpios = <&gpioa_h 2 GPIO_ACTIVE_LOW>;
-		status = "okay";
-	};
-};
-
-&lpspi4 {
-	pinctrl-0 = <&lpspi4_default>;
-	pinctrl-names = "default";
-	data-pin-config = "sdo-in,sdi-out";
-};
 
 &lpspi5 {
 	pinctrl-0 = <&lpspi5_default>;

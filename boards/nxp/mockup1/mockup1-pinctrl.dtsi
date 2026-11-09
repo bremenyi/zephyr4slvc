@@ -26,17 +26,6 @@
 		};
 	};
 
-	lpuart1_default: lpuart1_default {
-		group1 {
-			pinmux = <PTC7_LPUART1_TX_O>, <PTE6_LPUART1_RTS>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTC6_LPUART1_RX>, <PTE2_LPUART1_CTS>;
-			input-enable;
-		};
-	};
 
 	lpuart2_default: lpuart2_default {
 		group1 {
@@ -49,55 +38,6 @@
 			input-enable;
 		};
 	};
-
-	lpuart9_default: lpuart9_default {
-		group1 {
-			pinmux = <PTB3_LPUART9_TX_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTB2_LPUART9_RX>;
-			input-enable;
-		};
-	};
-
-	lpuart10_default: lpuart10_default {
-		group1 {
-			pinmux = <PTC13_LPUART10_TX_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTC12_LPUART10_RX>;
-			input-enable;
-		};
-	};
-
-	lpuart13_default: lpuart13_default {
-		group1 {
-			pinmux = <PTB18_LPUART13_TX_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTB19_LPUART13_RX>;
-			input-enable;
-		};
-	};
-
-	lpuart14_default: lpuart14_default {
-		group1 {
-			pinmux = <PTB20_LPUART14_TX_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTB21_LPUART14_RX>;
-			input-enable;
-		};
-	};
-
 
 	lpi2c0_default: lpi2c0_default {
 		group1 {
@@ -117,57 +57,6 @@
 		};
 	};
 
-	lpspi1_default: lpspi1_default {
-		group1 {
-			pinmux = <PTA28_LPSPI1_SCK_O>, <PTA29_LPSPI1_SIN_O>,
-				 <PTA21_LPSPI1_PCS0_O>, <PTE4_LPSPI1_PCS1_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTA30_LPSPI1_SOUT_I>;
-			input-enable;
-		};
-	};
-
-	lpspi2_default: lpspi2_default {
-		group1 {
-			pinmux = <PTB29_LPSPI2_SCK_O>, <PTB28_LPSPI2_SIN_O>,
-				 <PTB25_LPSPI2_PCS0_O>, <PTC19_LPSPI2_PCS1_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTB27_LPSPI2_SOUT_I>;
-			input-enable;
-		};
-	};
-
-	lpspi3_default: lpspi3_default {
-		group1 {
-			pinmux = <PTD1_LPSPI3_SCK_O>, <PTE10_LPSPI3_SIN_O>,
-				 <PTD17_LPSPI3_PCS0_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTD0_LPSPI3_SOUT_I>;
-			input-enable;
-		};
-	};
-
-	lpspi4_default: lpspi4_default {
-		group1 {
-			pinmux = <PTB10_LPSPI4_SCK_O>, <PTB11_LPSPI4_SIN_O>,
-				 <PTB8_LPSPI4_PCS0_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTB9_LPSPI4_SOUT_I>;
-			input-enable;
-		};
-	};
 
 	lpspi5_default: lpspi5_default {
 		group1 {
