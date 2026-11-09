@@ -1,0 +1,8 @@
+board:
+  name: mockup1
+  full_name: MOCKUP1
+  vendor: nxp
+  socs:
+    - name: s32k344
+      variants:
+        - name: mcuboot

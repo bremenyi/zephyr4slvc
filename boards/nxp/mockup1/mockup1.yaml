@@ -1,0 +1,26 @@
+# Copyright 2023 NXP
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: mockup1
+name: NXP MOCKUP1
+type: mcu
+arch: arm
+ram: 1024
+flash: 1024
+toolchain:
+  - zephyr
+supported:
+  - adc
+  - can
+  - counter
+  - display
+  - dma
+  - flash
+  - gpio
+  - i2c
+  - netif:eth
+  - pwm
+  - spi
+  - uart
+  - watchdog
+vendor: nxp
