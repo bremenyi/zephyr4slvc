@@ -15,31 +15,6 @@
 		};
 	};
 
-	lpuart0_default: lpuart0_default {
-		group1 {
-			pinmux = <PTA27_LPUART0_TX_O>, <PTA1_LPUART0_RTS>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTA28_LPUART0_RX>, <PTA0_LPUART0_CTS>;
-			input-enable;
-		};
-	};
-
-
-	lpuart2_default: lpuart2_default {
-		group1 {
-			pinmux = <PTE12_LPUART2_TX_O>;
-			output-enable;
-		};
-
-		group2 {
-			pinmux = <PTD17_LPUART2_RX>;
-			input-enable;
-		};
-	};
-
 	lpuart13_default: lpuart13_default {
 		group1 {
 			pinmux = <PTC26_LPUART13_TX_O>;
@@ -127,13 +102,6 @@
 		group1 {
 			pinmux = <PTA27_EMIOS_1_CH10_H_O>,
 				 <PTE12_EMIOS_1_CH5_H_O>;
-			output-enable;
-		};
-	};
-
-	flexio0_pwm_default: flexio0_pwm_default {
-		group1 {
-			pinmux = <PTA17_FXIO_D19_O>, <PTE7_FXIO_D11_O>;
 			output-enable;
 		};
 	};
