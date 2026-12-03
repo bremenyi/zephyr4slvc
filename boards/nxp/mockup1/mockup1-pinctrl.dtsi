@@ -87,28 +87,28 @@
 		group1 {
 			pinmux = <PTC0_EMAC_MII_RMII_RXD0>,
 				 <PTC1_EMAC_MII_RMII_RXD1>,
-				 <PTC14_EMAC_MII_RMII_RX_ER>,
-				 <PTC15_EMAC_MII_RMII_RX_DV>,
-				 <PTD6_EMAC_MII_RMII_TX_CLK>;
+				 <PTC16_EMAC_MII_RMII_RX_ER>,
+				 <PTC17_EMAC_MII_RMII_RX_DV>,
+				 <PTD11_EMAC_MII_RMII_TX_CLK>;
 			input-enable;
 		};
 
 		group2 {
-			pinmux = <PTB5_EMAC_MII_RMII_TXD0>,
-				 <PTB4_EMAC_MII_RMII_TXD1>,
-				 <PTE9_EMAC_MII_RMII_TX_EN>;
+			pinmux = <PTC2_EMAC_MII_RMII_TXD0>,
+				 <PTD7_EMAC_MII_RMII_TXD1>,
+				 <PTD12_EMAC_MII_RMII_TX_EN>;
 		};
 	};
 
 	mdio0_default: mdio0_default {
 		group1 {
-			pinmux = <(PTD16_EMAC_MII_RMII_MDIO_O | PTD16_EMAC_MII_RMII_MDIO_I)>;
+			pinmux = <(PTB4_EMAC_MII_RMII_MDIO_O | PTB4_EMAC_MII_RMII_MDIO_I)>;
 			input-enable;
 			output-enable;
 		};
 
 		group2 {
-			pinmux = <PTE8_EMAC_MII_RMII_MDC>;
+			pinmux = <PTB5_EMAC_MII_RMII_MDC>;
 			output-enable;
 		};
 	};

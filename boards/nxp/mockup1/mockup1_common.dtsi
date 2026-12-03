@@ -25,7 +25,6 @@
 		zephyr,shell-uart = &lpuart13;
 		zephyr,flash-controller = &c40fc;
 		zephyr,canbus = &flexcan0;
-		zephyr,display = &ssd1306;
 	};
 
 
@@ -33,6 +32,7 @@
 	aliases {
 		dma0 = &edma0;
 		led0 = &user_led1_red;
+		myled0 = &user_led1_red;
 		led1 = &user_led1_green;
 		led2 = &user_led1_blue;
 		sw0 = &user_button_1;
@@ -40,7 +40,6 @@
 		watchdog0 = &swt0;
 		/* For pwm test suites */
 		pwm-0 = &emios0_pwm;
-		pwm-1 = &flexio0_pwm;
 		red-pwm-led = &user_led1_red_pwm;
 		green-pwm-led = &user_led1_green_pwm;
 		blue-pwm-led = &user_led1_blue_pwm;
@@ -62,39 +61,151 @@
 		};
 
 		user_led1_red: user_led1_red {
-/*			gpios = <&gpioe_l 14 GPIO_ACTIVE_LOW>;*/
-			gpios = <&gpiof_l 8  GPIO_ACTIVE_LOW>;
+			gpios = <&gpiod_h 10 GPIO_ACTIVE_LOW>;
 			label = "User RGB LED1 RED";
 		};
 
-		can_led0: can_led0 {
-			gpios = <&gpioc_h 2 GPIO_ACTIVE_LOW>;
-			label = "CAN LED0";
+		led_ds1: led_ds1 {
+			gpios = <&gpiod_h 10 GPIO_ACTIVE_LOW>; /* PTD_26 (GPIO_0 / LED_DS1) */
+			label = "GPIO_0 / LED_DS1";
 		};
 
-		can_led1: can_led1 {
-			gpios = <&gpioe_l 5 GPIO_ACTIVE_LOW>;
-			label = "CAN LED1";
+		led_ds2: led_ds2 {
+			gpios = <&gpiod_h 15 GPIO_ACTIVE_LOW>; /* PTD_31 (GPIO_1 / LED_DS2) */
+			label = "GPIO_1 / LED_DS2";
 		};
 
-		can_led2: can_led2 {
-			gpios = <&gpiod_h 4 GPIO_ACTIVE_LOW>;
-			label = "CAN LED2";
+		led_ds3: led_ds3 {
+			gpios = <&gpioe_h 1 GPIO_ACTIVE_LOW>; /* PTE_17 (GPIO_2 / LED_DS3) */
+			label = "GPIO_2 / LED_DS3";
 		};
 
-		can_led3: can_led3 {
-			gpios = <&gpiob_h 8 GPIO_ACTIVE_LOW>;
-			label = "CAN LED3";
+		led_ds4: led_ds4 {
+			gpios = <&gpioe_h 2 GPIO_ACTIVE_LOW>; /* PTE_18 (GPIO_3 / LED_DS4) */
+			label = "GPIO_3 / LED_DS4";
 		};
 
-		can_led4: can_led4 {
-			gpios = <&gpiob_h 10 GPIO_ACTIVE_LOW>;
-			label = "CAN LED4";
+		led_ds5: led_ds5 {
+			gpios = <&gpioe_h 9 GPIO_ACTIVE_LOW>; /* PTE_25 (GPIO_4 / LED_DS5) */
+			label = "GPIO_4 / LED_DS5";
 		};
 
-		can_led5: can_led5 {
-			gpios = <&gpiod_h 15 GPIO_ACTIVE_LOW>;
-			label = "CAN LED5";
+		led_ds6: led_ds6 {
+			gpios = <&gpioe_h 10 GPIO_ACTIVE_LOW>; /* PTE_26 (GPIO_5 / LED_DS6) */
+			label = "GPIO_5 / LED_DS6";
+		};
+	};
+
+	gpio_outputs {
+		compatible = "gpio-leds";
+
+		ld01_n: ld01_n {
+			gpios = <&gpiob_h 2 GPIO_ACTIVE_LOW>; /* PTB_18 */
+			label = "LD01-N";
+		};
+
+		ld02_n: ld02_n {
+			gpios = <&gpiob_h 4 GPIO_ACTIVE_LOW>; /* PTB_20 */
+			label = "LD02-N";
+		};
+
+		high_cur_g1: high_cur_g1 {
+			gpios = <&gpioc_h 14 GPIO_ACTIVE_HIGH>; /* PTC_30 */
+			label = "HIGH_CUR_G1";
+		};
+
+		high_is_on_g1: high_is_on_g1 {
+			gpios = <&gpioc_h 15 GPIO_ACTIVE_HIGH>; /* PTC_31 */
+			label = "HIGH_IS_ON_G1";
+		};
+
+		do_power_on_n: do_power_on_n {
+			gpios = <&gpioc_h 3 GPIO_ACTIVE_LOW>; /* PTC_19 */
+			label = "DO_POWER_ON-N";
+		};
+
+		lifesign: lifesign {
+			gpios = <&gpiod_h 0 GPIO_ACTIVE_HIGH>; /* PTD_16 */
+			label = "LIFESIGN";
+		};
+
+		reset_eth: reset_eth {
+			gpios = <&gpiob_h 13 GPIO_ACTIVE_LOW>; /* PTB_29 */
+			label = "RESET_ETH";
+		};
+	};
+
+	gpio_inputs {
+		compatible = "gpio-keys";
+
+		do1_on: do1_on {
+			gpios = <&gpioa_h 15 GPIO_ACTIVE_HIGH>; /* PTA_31 */
+			label = "DO1_ON";
+		};
+
+		do2_on: do2_on {
+			gpios = <&gpiob_h 3 GPIO_ACTIVE_HIGH>; /* PTB_19 */
+			label = "DO2_ON";
+		};
+
+		ldi1: ldi1 {
+			gpios = <&gpioe_l 7 GPIO_ACTIVE_HIGH>; /* PTE_7 */
+			label = "LDI1";
+		};
+
+		ldi2: ldi2 {
+			gpios = <&gpioa_h 1 GPIO_ACTIVE_HIGH>; /* PTA_17 */
+			label = "LDI2";
+		};
+
+		sample_g1_n: sample_g1_n {
+			gpios = <&gpiob_h 11 GPIO_ACTIVE_LOW>; /* PTB_27 */
+			label = "SAMPLE_G1-N";
+		};
+
+		high_test_g1_n: high_test_g1_n {
+			gpios = <&gpiod_h 13 GPIO_ACTIVE_LOW>; /* PTD_29 */
+			label = "HIGH_TEST_G1-N";
+		};
+
+		low_test_g1_n: low_test_g1_n {
+			gpios = <&gpiod_h 14 GPIO_ACTIVE_LOW>; /* PTD_30 */
+			label = "LOW_TEST_G1-N";
+		};
+
+		do_pow_is_on_n: do_pow_is_on_n {
+			gpios = <&gpioc_h 2 GPIO_ACTIVE_LOW>; /* PTC_18 */
+			label = "DO_POW_IS_ON-N";
+		};
+
+		cid_0: cid_0 {
+			gpios = <&gpioe_h 5 GPIO_ACTIVE_HIGH>; /* PTE_21 */
+			label = "CID_0";
+		};
+
+		cid_1: cid_1 {
+			gpios = <&gpioe_h 6 GPIO_ACTIVE_HIGH>; /* PTE_22 */
+			label = "CID_1";
+		};
+
+		cid_2: cid_2 {
+			gpios = <&gpioe_h 7 GPIO_ACTIVE_HIGH>; /* PTE_23 */
+			label = "CID_2";
+		};
+
+		cid_3: cid_3 {
+			gpios = <&gpioe_h 8 GPIO_ACTIVE_HIGH>; /* PTE_24 */
+			label = "CID_3";
+		};
+
+		phy_rxpi: phy_rxpi {
+			gpios = <&gpiod_l 6 GPIO_ACTIVE_HIGH>; /* PTD_6 */
+			label = "PHY_RXPI";
+		};
+
+		phy_gpio: phy_gpio {
+			gpios = <&gpioa_h 12 GPIO_ACTIVE_HIGH>; /* PTA_28 */
+			label = "PHY_GPIO";
 		};
 	};
 
@@ -162,6 +273,17 @@
 			zephyr,code = <INPUT_KEY_1>;
 		};
 	};
+};
+
+/*
+ * S32K324 CM7_0 has half the S32K344 TCM.
+ */
+&itcm {
+	reg = <0x00000000 DT_SIZE_K(32)>;
+};
+
+&dtcm {
+	reg = <0x20000000 DT_SIZE_K(64)>;
 };
 
 &pmc {
@@ -240,26 +362,12 @@
 };
 
 
+/* I2C (Read ICM and Type): SDA = PTD_13, SCL = PTD_14 */
 &lpi2c0 {
 	pinctrl-0 = <&lpi2c0_default>;
 	pinctrl-names = "default";
 	clock-frequency = <I2C_BITRATE_STANDARD>;
 	status = "okay";
-
-	ssd1306: ssd1306@3c {
-		compatible = "solomon,ssd1306";
-		reg = <0x3c>;
-		width = <128>;
-		height = <32>;
-		segment-offset = <0>;
-		page-offset = <0>;
-		display-offset = <0>;
-		multiplex-ratio = <31>;
-		segment-remap;
-		com-invdir;
-		com-sequential;
-		prechargep = <0x22>;
-	};
 };
 
 &lpi2c1 {
@@ -280,8 +388,12 @@
 	pinctrl-names = "default";
 	phy-connection-type = "rmii";
 	local-mac-address = [02 04 9f aa bb cc];
-	phy-handle = <&phy>;
+	phy-handle = <&lan8670_phy>;
 	status = "okay";
+
+	clocks = <&clock NXP_S32_EMAC_TX_CLK>,
+		 <&clock NXP_S32_EMAC_RX_CLK>;
+	clock-names = "tx", "rx";
 };
 
 &mdio0 {
@@ -289,12 +401,16 @@
 	pinctrl-names = "default";
 	status = "okay";
 
-	phy: ethernet-phy@12 {
-		compatible = "nxp,tja1103";
+	lan8670_phy: ethernet-phy@0 {
+		compatible = "microchip,t1s-phy";
+		reg = <0>;
+		plca-enable;
+		plca-node-id = <0>;
+		plca-node-count = <16>;
+		plca-burst-count = <0>;
+		plca-burst-timer = <0x80>;
+		plca-to-timer = <0x20>;
 		status = "okay";
-		reg = <0x12>;
-		int-gpios = <&gpiod_l 5 GPIO_ACTIVE_LOW>;
-		master-slave = "auto";
 	};
 };
 
@@ -405,13 +521,14 @@
 	};
 };
 
+/* Disabled to avoid pin conflict with LDI1 (PTE_7) and LDI2 (PTA_17) */
 &flexio0 {
-	status = "okay";
+	status = "disabled";
 
 	flexio0_pwm: flexio0_pwm {
 		pinctrl-0 = <&flexio0_pwm_default>;
 		pinctrl-names = "default";
-		status = "okay";
+		status = "disabled";
 
 		pwm_0 {
 			pin-id = <19>;
