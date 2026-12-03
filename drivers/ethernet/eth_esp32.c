@@ -188,7 +188,7 @@ static uint32_t eth_esp32_receive_frame(struct eth_esp32_dev_data *dev_data, uin
 	       (used_descs < CONFIG_ETH_DMA_RX_BUFFER_NUM)) {
 		used_descs++;
 
-		if (desc_iter->RDES0.FirstDescriptor && first_desc == NULL) {
+		if (desc_iter->RDES0.FirstDescriptor) {
 			first_desc = desc_iter;
 		}
 
@@ -462,16 +462,19 @@ static int generate_mac_addr(uint8_t mac_addr[6])
 	return res;
 }
 
-static void phy_link_state_changed(const struct device *phy_dev __unused,
+static void phy_link_state_changed(const struct device *phy_dev,
 				   struct phy_link_state *state,
 				   void *user_data)
 {
-	struct net_if *iface = (struct net_if *)user_data;
+	const struct device *dev = (const struct device *)user_data;
+	struct eth_esp32_dev_data *const dev_data = dev->data;
+
+	ARG_UNUSED(phy_dev);
 
 	if (state->is_up) {
-		net_eth_carrier_on(iface);
+		net_eth_carrier_on(dev_data->iface);
 	} else {
-		net_eth_carrier_off(iface);
+		net_eth_carrier_off(dev_data->iface);
 	}
 }
 
@@ -525,7 +528,22 @@ int eth_esp32_initialize(const struct device *dev)
 
 	if (strcmp(phy_connection_type, "rmii") == 0) {
 		esp32_emac_iomux_init_rmii();
-#if !DT_INST_NODE_HAS_PROP(0, ref_clk_output_gpios)
+#if DT_INST_NODE_HAS_PROP(0, ref_clk_output_gpios)
+		BUILD_ASSERT(DT_INST_GPIO_PIN(0, ref_clk_output_gpios) == 0 ||
+			     DT_INST_GPIO_PIN(0, ref_clk_output_gpios) == 16 ||
+			     DT_INST_GPIO_PIN(0, ref_clk_output_gpios) == 17,
+			     "Only GPIO0/16/17 are allowed as a GPIO REF_CLK source!");
+
+		if (DT_INST_GPIO_PIN(0, ref_clk_output_gpios) == 0) {
+			REG_SET_FIELD(PIN_CTRL, CLK_OUT1, 6);
+		}
+
+		/*
+		 * Re-apply RMII output mode in ETH init in case EMAC clock gating
+		 * or earlier init stages changed EXTC regs after MDIO init.
+		 */
+		emac_hal_clock_enable_rmii_output(&dev_data->hal);
+#else
 		eth_esp32_iomux_rmii_clk_input();
 		emac_hal_clock_enable_rmii_input(&dev_data->hal);
 #endif
@@ -566,7 +584,9 @@ int eth_esp32_initialize(const struct device *dev)
 		goto err;
 	}
 	emac_hal_set_address(&dev_data->hal, dev_data->mac_addr);
-
+	emac_hal_set_speed(&dev_data->hal, ETH_SPEED_10M);    //RMY set RMII Speed to 10MBit
+	emac_hal_set_duplex(&dev_data->hal, ETH_DUPLEX_HALF); //    set EMAC to half duplex mode
+ 	
 	k_tid_t tid = k_thread_create(
 		&dev_data->rx_thread, dev_data->rx_thread_stack,
 		K_KERNEL_STACK_SIZEOF(dev_data->rx_thread_stack),
@@ -610,7 +630,7 @@ static void eth_esp32_iface_init(struct net_if *iface)
 		net_if_carrier_off(iface);
 
 		phy_link_callback_set(eth_esp32_phy_dev, phy_link_state_changed,
-				      (void *)iface);
+				      (void *)dev);
 	} else {
 		LOG_ERR("PHY device not ready");
 	}

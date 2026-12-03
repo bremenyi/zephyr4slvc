@@ -1,7 +1,7 @@
 # Copyright 2023-2024 NXP
 # SPDX-License-Identifier: Apache-2.0
 
-if BOARD_MR_CANHUBK3
+if BOARD_MOCKUP1
 
 if SERIAL
 
@@ -29,4 +29,4 @@ endif # SPI
 configdefault NET_L2_ETHERNET
 	default y if !NET_LOOPBACK && !NET_TEST
 
-endif # BOARD_MR_CANHUBK3
+endif # BOARD_MOCKUP1

@@ -13,16 +13,16 @@
 #include <zephyr/dt-bindings/sensor/qdec_nxp_s32.h>
 
 / {
-	model = "NXP MR-CANHUBK3";
-	compatible = "nxp,mr_canhubk3";
+	model = "NXP MOCKUP1";
+	compatible = "nxp,mockup1";
 
 	chosen {
 		zephyr,sram = &sram0_1;
 		zephyr,flash = &flash0;
 		zephyr,itcm = &itcm;
 		zephyr,dtcm = &dtcm;
-		zephyr,console = &lpuart2;
-		zephyr,shell-uart = &lpuart2;
+		zephyr,console = &lpuart13;
+		zephyr,shell-uart = &lpuart13;
 		zephyr,flash-controller = &c40fc;
 		zephyr,canbus = &flexcan0;
 		zephyr,display = &ssd1306;
@@ -215,8 +215,10 @@
 &lpuart0 {
 	pinctrl-0 = <&lpuart0_default>;
 	pinctrl-names = "default";
+	current-speed = <115200>;
 	dmas = <&edma0 0 37>, <&edma0 1 38>;
 	dma-names = "tx", "rx";
+	status = "okay";
 };
 
 &lpuart2 {
@@ -228,6 +230,14 @@
 	status = "okay";
 };
 
+&lpuart13 {
+	pinctrl-0 = <&lpuart13_default>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	dmas = <&edma0 20 44>, <&edma0 21 45>;
+	dma-names = "tx", "rx";
+	status = "okay";
+};
 
 
 &lpi2c0 {
