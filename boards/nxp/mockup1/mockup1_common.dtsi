@@ -50,32 +50,32 @@
 		compatible = "gpio-leds";
 
 		led_ds1: led_ds1 {
-			gpios = <&gpiod_h 10 GPIO_ACTIVE_LOW>; /* PTD_26 (GPIO_0 / LED_DS1) */
+			gpios = <&gpiod_h 10 GPIO_ACTIVE_HIGH>; /* PTD_26 (GPIO_0 / LED_DS1) */
 			label = "GPIO_0 / LED_DS1";
 		};
 
 		led_ds2: led_ds2 {
-			gpios = <&gpiod_h 15 GPIO_ACTIVE_LOW>; /* PTD_31 (GPIO_1 / LED_DS2) */
+			gpios = <&gpiod_h 15 GPIO_ACTIVE_HIGH>; /* PTD_31 (GPIO_1 / LED_DS2) */
 			label = "GPIO_1 / LED_DS2";
 		};
 
 		led_ds3: led_ds3 {
-			gpios = <&gpioe_h 1 GPIO_ACTIVE_LOW>; /* PTE_17 (GPIO_2 / LED_DS3) */
+			gpios = <&gpioe_h 1 GPIO_ACTIVE_HIGH>; /* PTE_17 (GPIO_2 / LED_DS3) */
 			label = "GPIO_2 / LED_DS3";
 		};
 
 		led_ds4: led_ds4 {
-			gpios = <&gpioe_h 2 GPIO_ACTIVE_LOW>; /* PTE_18 (GPIO_3 / LED_DS4) */
+			gpios = <&gpioe_h 2 GPIO_ACTIVE_HIGH>; /* PTE_18 (GPIO_3 / LED_DS4) */
 			label = "GPIO_3 / LED_DS4";
 		};
 
 		led_ds5: led_ds5 {
-			gpios = <&gpioe_h 9 GPIO_ACTIVE_LOW>; /* PTE_25 (GPIO_4 / LED_DS5) */
+			gpios = <&gpioe_h 9 GPIO_ACTIVE_HIGH>; /* PTE_25 (GPIO_4 / LED_DS5) */
 			label = "GPIO_4 / LED_DS5";
 		};
 
 		led_ds6: led_ds6 {
-			gpios = <&gpioe_h 10 GPIO_ACTIVE_LOW>; /* PTE_26 (GPIO_5 / LED_DS6) */
+			gpios = <&gpioe_h 10 GPIO_ACTIVE_HIGH>; /* PTE_26 (GPIO_5 / LED_DS6) */
 			label = "GPIO_5 / LED_DS6";
 		};
 	};
